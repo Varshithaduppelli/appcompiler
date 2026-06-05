@@ -1,0 +1,116 @@
+{
+  "real_product_prompts": [
+    {
+      "id": "rp01",
+      "category": "CRM",
+      "prompt": "Build a CRM with login, contacts list, lead pipeline with Kanban view, role-based access (admin, sales rep, viewer), and a premium plan with Stripe payments. Admins can see full analytics and manage users."
+    },
+    {
+      "id": "rp02",
+      "category": "SaaS productivity",
+      "prompt": "Create a SaaS task manager with workspaces, projects, tasks with subtasks and due dates, team collaboration, comments, file attachments, Kanban + list views, and notification system. Include free and paid tiers with feature gating."
+    },
+    {
+      "id": "rp03",
+      "category": "E-learning",
+      "prompt": "Build an e-learning platform with courses, video lessons, quizzes with auto-grading, student progress tracking, instructor dashboards, certificates on completion, and subscription-based access with monthly/annual plans."
+    },
+    {
+      "id": "rp04",
+      "category": "E-commerce",
+      "prompt": "E-commerce store with product catalog, inventory management, shopping cart, checkout with Stripe, order tracking, admin dashboard for products/orders/analytics, customer accounts, and email notifications."
+    },
+    {
+      "id": "rp05",
+      "category": "Healthcare",
+      "prompt": "Healthcare appointment booking system with separate doctor and patient portals, appointment scheduling, availability calendar, medical history records, prescription tracking, and admin oversight panel."
+    },
+    {
+      "id": "rp06",
+      "category": "Real estate",
+      "prompt": "Real estate listing platform where agents can list properties with photos, users can search/filter by location and price, save favorites, send inquiries, and admins can manage agents and featured listings."
+    },
+    {
+      "id": "rp07",
+      "category": "HR management",
+      "prompt": "HR management system with employee profiles, department management, leave requests and approvals, payroll records, performance reviews, and manager/employee/HR admin roles."
+    },
+    {
+      "id": "rp08",
+      "category": "Social media tool",
+      "prompt": "Social media management dashboard where users can connect multiple accounts (Twitter, LinkedIn, Instagram), schedule posts, view unified analytics, manage a content calendar, and collaborate with team members."
+    },
+    {
+      "id": "rp09",
+      "category": "Restaurant",
+      "prompt": "Restaurant management system with POS for cashier, digital menu management, table reservations, kitchen order display, inventory tracking, daily sales reports, and separate roles for owner, manager, cashier, kitchen staff."
+    },
+    {
+      "id": "rp10",
+      "category": "Project management",
+      "prompt": "Project management tool with Gantt charts, time tracking per task, client billing based on hours, milestone tracking, team capacity planning, file sharing per project, and client portal for project updates."
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "ec01",
+      "category": "vague",
+      "prompt": "make an app",
+      "expected_behavior": "Should detect vagueness, list ambiguities, apply defaults, show assumptions"
+    },
+    {
+      "id": "ec02",
+      "category": "conflicting",
+      "prompt": "Build a real-time app that is also completely offline, free but also paid, has no users but also requires login, simple but with full enterprise features.",
+      "expected_behavior": "Should detect contradictions, document them, pick pragmatic resolution"
+    },
+    {
+      "id": "ec03",
+      "category": "single-word",
+      "prompt": "crm",
+      "expected_behavior": "Should infer full CRM feature set from app type, apply standard CRM defaults"
+    },
+    {
+      "id": "ec04",
+      "category": "no-verbs",
+      "prompt": "users payments dashboard analytics roles",
+      "expected_behavior": "Should interpret as feature list, build coherent app from keywords"
+    },
+    {
+      "id": "ec05",
+      "category": "overspecified-contradictions",
+      "prompt": "Build an app where admins can see everything but also cannot see user data, users can edit their profile but profiles are read-only, payments are required but the app is completely free, and it must work without internet but sync in real-time.",
+      "expected_behavior": "Should flag all contradictions and resolve each with documented assumption"
+    },
+    {
+      "id": "ec06",
+      "category": "jargon-heavy",
+      "prompt": "CQRS event-sourced microservice with saga pattern for distributed transactions, RBAC with ABAC fallback, GraphQL federation across 3 bounded contexts, and Redis-backed CQRS read models.",
+      "expected_behavior": "Should handle technical jargon, produce appropriate architecture"
+    },
+    {
+      "id": "ec07",
+      "category": "minimal-mvp",
+      "prompt": "simplest possible todo app",
+      "expected_behavior": "Should produce minimal but complete schema (no over-engineering)"
+    },
+    {
+      "id": "ec08",
+      "category": "no-auth",
+      "prompt": "A public weather dashboard that shows forecasts, historical data, and air quality for any city. No user accounts needed.",
+      "expected_behavior": "Should produce schema with no auth, only public API endpoints"
+    },
+    {
+      "id": "ec09",
+      "category": "complex-roles",
+      "prompt": "Internal enterprise tool with 6 roles: super-admin, regional-admin, department-head, team-lead, employee, contractor. Each role has different data visibility and action permissions per module.",
+      "expected_behavior": "Should produce detailed RBAC schema with per-module permissions"
+    },
+    {
+      "id": "ec10",
+      "category": "ambiguous-domain",
+      "prompt": "Build a platform for creators",
+      "expected_behavior": "Should list ambiguities (what kind of creators? content type? monetization?), apply defaults"
+    }
+  ]
+}
